@@ -4,93 +4,101 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>flyABBI - Music &amp; Stage Viewport</title>
+  <title>flyABBI - Music</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="music.css">
   <script src="js/windowSize.js"></script>
 </head>
 <body onload="getSize()">
-  <header class="site-header">
-    <div class="brand">flyABBI</div>
-    <nav aria-label="Main Navigation">
-      <ul class="nav-list">
-        <li><a href="../Homepage%20Code/index.html">Home</a></li>
-        <li><a href="../Music/index.html" class="active">Music</a></li>
-        <li><a href="../Tour/index.html">Tour</a></li>
-        <li><a href="../Cause/index.html">Cause</a></li>
-        <li><a href="../Arenas/Dashboard.html">Arenas</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="music">
-    <section class="viewport-hero" aria-live="polite">
-      <span class="badge">LIVE STAGE VIEWPORT MONITOR</span>
-      <p class="helper-text">Resize your browser window to see live screen dimensions update in real time.</p>
-
-      <div id="wh"></div>
-
-      <div class="unit-switcher">
-        <label for="unit-selector">Display Unit (Extra Credit):</label>
-        <select id="unit-selector" onchange="getSize()">
-          <option value="px" selected>Pixels (px)</option>
-          <option value="rem">Root EM (rem)</option>
-          <option value="em">EM (em)</option>
-          <option value="%">Percentage (%)</option>
-        </select>
+  <div class="page-wrapper" id="music">
+    <!-- Top Gradient Hero Banner -->
+    <header class="music-hero">
+      <div class="hero-left">
+        <h1>MUSIC</h1>
+        <div class="hero-buttons">
+          <a href="../Tour/index.html" class="pill-btn white">Tour Dates</a>
+          <a href="../Cause/index.html" class="pill-btn outline">Join the Cause</a>
+        </div>
       </div>
-    </section>
-
-    <section class="music-intro">
-      <h2>MUSIC</h2>
-      <p class="subtitle">Original releases, live sessions, and code-powered sound.</p>
-      <div class="hero-actions">
-        <a href="../Tour/index.html" class="btn primary">Tour Dates</a>
-        <a href="../Cause/index.html" class="btn secondary">Join the Cause</a>
+      <div class="hero-right">
+        <p>Original releases, live sessions, and code-powered sound.</p>
       </div>
-    </section>
+    </header>
 
-    <section class="content-section">
-      <h2>Latest Tracks</h2>
-      <div class="card-grid">
-        <article class="card">
+    <!-- 3-Column Dashboard Layout -->
+    <main class="dashboard-frame">
+      <!-- Column 1: Sidebar Navigation -->
+      <aside class="panel">
+        <div class="sidebar-brand">flyABBI</div>
+        <nav aria-label="Main Navigation">
+          <ul class="sidebar-nav">
+            <li><a href="../Homepage%20Code/index.html">Home</a></li>
+            <li><a href="../Music/index.html" class="active">Music</a></li>
+            <li><a href="../Tour/index.html">Tour</a></li>
+            <li><a href="../Cause/index.html">Cause</a></li>
+            <li><a href="../Arenas/Dashboard.html">Arenas</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Column 2: Latest Tracks + Week 6 Live Viewport Monitor -->
+      <section class="panel">
+        <h2>Latest Tracks</h2>
+
+        <article class="inner-card">
           <h3>Y COCO F3 - GOLDEN TICKET SAMPLE TRACK</h3>
           <p>A Golden Ticket Sample Track. Stream our latest interactive release directly on YouTube, Spotify, or Apple Music.</p>
-          <p class="tag">FlyAbbi Original Song</p>
+          <span class="coral-link">FlyAbbi Original Song</span>
         </article>
 
-        <article class="card">
+        <article class="inner-card">
           <h3>STREAM NOW</h3>
           <p>Buy Sample Track &amp; Get Discounts on all products and events.</p>
-          <a href="#music" class="btn primary">Listen on Streaming Platforms</a>
+          <a href="#music" class="stream-btn">Listen on Streaming Platforms</a>
         </article>
-      </div>
-      <p class="studio-note">All tracks produced by flyABBI Studio.</p>
-    </section>
 
-    <section class="content-section">
-      <h2>Tours &amp; Campaigns</h2>
-      <div class="card-grid">
-        <article class="card">
+        <p class="studio-caption">All tracks produced by flyABBI Studio.</p>
+
+        <!-- Week 6 Assignment: Live Browser Window Size Display -->
+        <div class="viewport-card" aria-live="polite">
+          <div class="viewport-label">LIVE STAGE VIEWPORT (RESIZE WINDOW)</div>
+          <div id="wh"></div>
+          <div class="unit-row">
+            <label for="unit-selector">Unit:</label>
+            <select id="unit-selector" onchange="getSize()">
+              <option value="px" selected>Pixels (px)</option>
+              <option value="rem">Root EM (rem)</option>
+              <option value="em">EM (em)</option>
+              <option value="%">Percentage (%)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Column 3: Tours & Campaigns -->
+      <section class="panel">
+        <h2>Tours &amp; Campaigns</h2>
+
+        <article class="inner-card accent-title">
           <h3>WHERE YOU GO</h3>
           <p>Promotional and fundraising Tour featuring live acoustic sets and community workshops.</p>
         </article>
 
-        <article class="card">
+        <article class="inner-card accent-title">
           <h3>UNSTOPPABLE</h3>
           <p>Promotional and fundraising Tour for "Mental Health For Men Network" &amp; "Current and Former Foster Youth Network".</p>
         </article>
 
-        <article class="card">
+        <article class="inner-card accent-title">
           <h3>988 CRISIS SUPPORT</h3>
           <p>Free, confidential 24/7 mental health and crisis lifeline resources for youth and communities.</p>
         </article>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="site-footer">
-    <p>flyABBI &bull; Copyright 2026</p>
-  </footer>
+    <footer class="site-footer">
+      <p>flyABBI<br>Copyright 2026</p>
+    </footer>
+  </div>
 </body>
 </html>
