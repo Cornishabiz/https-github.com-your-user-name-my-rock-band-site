@@ -16,11 +16,8 @@ function getSize() {
     h = ((h / window.screen.availHeight) * 100).toFixed(1);
   }
 
-  document.body.style.backgroundColor = "#000000";
-  document.body.style.color = "#ffffff";
-
   document.getElementById("wh").innerHTML =
-    "<h1>Width: " + w + " " + unit + "<br>Height: " + h + " " + unit + "</h1>";
+    "<h1>Width: " + w + " " + unit + " &bull; Height: " + h + " " + unit + "</h1>";
 
   window.addEventListener("resize", getSize);
 }
