@@ -1,73 +1,96 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Music</title>
+  <title>flyABBI - Music &amp; Stage Viewport</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../Global Style Code/style.css">
+  <link rel="stylesheet" href="music.css">
+  <script src="js/windowSize.js"></script>
 </head>
-<body>
-  <nav>
-    <a href="../Homepage Code/index.html">Home</a>
-    <a href="../Music/index.html">Music</a>
-    <a href="../Tour/index.html">Tour</a>
-    <a href="../Cause/index.html">Cause</a>
-    <a href="../Arenas/Dashboard.html">Arenas</a>
-  </nav>
+<body onload="getSize()">
+  <header class="site-header">
+    <div class="brand">flyABBI</div>
+    <nav aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li><a href="../Homepage%20Code/index.html">Home</a></li>
+        <li><a href="../Music/index.html" class="active">Music</a></li>
+        <li><a href="../Tour/index.html">Tour</a></li>
+        <li><a href="../Cause/index.html">Cause</a></li>
+        <li><a href="../Arenas/Dashboard.html">Arenas</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <main>
-    <section class="hero">
-      <h1>Music</h1>
-      <p>Original releases, live sessions, and code-powered sound.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../Tour/index.html">Tour Dates</a>
-        <a class="btn btn-secondary" href="../Cause/index.html">Join the Cause</a>
+  <main id="music">
+    <section class="viewport-hero" aria-live="polite">
+      <span class="badge">LIVE STAGE VIEWPORT MONITOR</span>
+      <p class="helper-text">Resize your browser window to see live screen dimensions update in real time.</p>
+
+      <div id="wh"></div>
+
+      <div class="unit-switcher">
+        <label for="unit-selector">Display Unit (Extra Credit):</label>
+        <select id="unit-selector" onchange="getSize()">
+          <option value="px" selected>Pixels (px)</option>
+          <option value="rem">Root EM (rem)</option>
+          <option value="em">EM (em)</option>
+          <option value="%">Percentage (%)</option>
+        </select>
       </div>
     </section>
 
-    <section>
+    <section class="music-intro">
+      <h2>MUSIC</h2>
+      <p class="subtitle">Original releases, live sessions, and code-powered sound.</p>
+      <div class="hero-actions">
+        <a href="../Tour/index.html" class="btn primary">Tour Dates</a>
+        <a href="../Cause/index.html" class="btn secondary">Join the Cause</a>
+      </div>
+    </section>
+
+    <section class="content-section">
       <h2>Latest Tracks</h2>
-      <div class="panel-grid">
+      <div class="card-grid">
         <article class="card">
-          <h2>Where You Go</h2>
-          <p>Promotional and fundraising Tour.</p>
+          <h3>Y COCO F3 - GOLDEN TICKET SAMPLE TRACK</h3>
+          <p>A Golden Ticket Sample Track. Stream our latest interactive release directly on YouTube, Spotify, or Apple Music.</p>
+          <p class="tag">FlyAbbi Original Song</p>
         </article>
 
         <article class="card">
-          <h2>Y COCO f3 - Golden Ticket Sample Track</h2>
-          <p>A Golden Ticket Sample Track and stream our latest interactive release directly on our youtube, spotify, or applemusic below.</p>
-          
-          <div class="media-feature" style="margin-top: 15px;">
-            <p style="margin-bottom: 10px;">
-              <a href="https://youtu.be/Us2hFF0R5DQ" target="_blank" style="color: #ff0000; font-weight: bold; text-decoration: underline;">
-                FlyAbbi Original Song
-              </a>
-            </p>
-            <article class="card">
-          <h2>STREAM NOW</h2>
-          <p> Buy Sample Track & Get Discounts on all products and events </p>
-          
-          <div class="media-feature" style="margin-top: 15px;">
-            <p style="margin-bottom: 10px;">
-              <a href="https://www.youtube.com/watch?v=Us2hFF0R5DQ&list=PLFQWpliFTyao" target="_blank" style="color: #ff0000; font-weight: bold; text-decoration: underline;">
-              </a>
-            </p>
-            <!-- 🟢 This clean player source path fixes the frowny face error -->
-            <iframe width="100%" style="max-width: 100%; aspect-ratio: 16/9; display: block; border: none; border-radius: 6px;" src="https://www.youtube.com/watch?v=Us2hFF0R5DQ&list=PLFQWpliFTyao" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-        </article>    
-                
+          <h3>STREAM NOW</h3>
+          <p>Buy Sample Track &amp; Get Discounts on all products and events.</p>
+          <a href="#music" class="btn primary">Listen on Streaming Platforms</a>
+        </article>
+      </div>
+      <p class="studio-note">All tracks produced by flyABBI Studio.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Tours &amp; Campaigns</h2>
+      <div class="card-grid">
         <article class="card">
-          <h2>Unstoppable</h2>
-          <p>Promotional and fundraising Tour for "Mental Health For Men Network" & "Current and Former Foster Youth Network".</p>
+          <h3>WHERE YOU GO</h3>
+          <p>Promotional and fundraising Tour featuring live acoustic sets and community workshops.</p>
         </article>
 
+        <article class="card">
+          <h3>UNSTOPPABLE</h3>
+          <p>Promotional and fundraising Tour for "Mental Health For Men Network" &amp; "Current and Former Foster Youth Network".</p>
+        </article>
+
+        <article class="card">
+          <h3>988 CRISIS SUPPORT</h3>
+          <p>Free, confidential 24/7 mental health and crisis lifeline resources for youth and communities.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>flyABBI<br>Copyright 2026</p>
+  <footer class="site-footer">
+    <p>flyABBI &bull; Copyright 2026</p>
   </footer>
 </body>
 </html>
-
