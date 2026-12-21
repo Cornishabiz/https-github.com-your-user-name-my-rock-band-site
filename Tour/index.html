@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +6,34 @@
   <title>Tour</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../Global Style Code/style.css">
+  <style>
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .background {
+      background: url("Dramatic Stormy Sea Wallpaper_tour-bg.jpg") center/cover no-repeat;
+      position: absolute;
+      width: 100%;
+      height: 180%;
+      top: 0;
+      left: 0;
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-list {
+      padding-bottom: 160px;
+    }
+  </style>
 </head>
 <body>
   <nav>
@@ -18,6 +46,7 @@
 
   <main>
     <section class="hero">
+      <div class="background" aria-hidden="true"></div>
       <h1>Tour</h1>
       <p>Catch the live system, the new songs, and the community experience.</p>
     </section>
@@ -25,20 +54,20 @@
     <section>
       <div class="event-list">
         <div class="event">
-          <strong>Dec 18, 2026 – Feb 18, 2027</strong>
-          <span>North Cali Promo Tour • Venues Coming Soon</span>
+          <strong>Dec 18, 2026 &ndash; Feb 18, 2027</strong>
+          <span>North Cali Promo Tour &bull; Venues Coming Soon</span>
         </div>
         <div class="event">
-          <strong>Feb 24 – Mar 1, 2027</strong>
-          <span>California to Georgia Pit Stop Tour • Los Angeles, Phoenix, Dallas, Louisiana (2 days), Mississippi, Atlanta • Venues Coming Soon</span>
+          <strong>Feb 24 &ndash; Mar 1, 2027</strong>
+          <span>California to Georgia Pit Stop Tour &bull; Los Angeles, Phoenix, Dallas, Louisiana (2 days), Mississippi, Atlanta &bull; Venues Coming Soon</span>
         </div>
         <div class="event">
-          <strong>Mar 1 – Mar 31, 2027</strong>
-          <span>Guitar Center Performance Tour in Georgia • Select special performances in Georgia cities • Mental Health Support Services for Men • Venues Coming Soon</span>
+          <strong>Mar 1 &ndash; Mar 31, 2027</strong>
+          <span>Guitar Center Performance Tour in Georgia &bull; Select special performances in Georgia cities &bull; Mental Health Support Services for Men &bull; Venues Coming Soon</span>
         </div>
         <div class="event">
-          <strong>Apr 2 – Apr 7, 2027</strong>
-          <span>California Return Pit Stop Tour • Louisiana (2 days), Mississippi, Dallas, Phoenix, Los Angeles • Venues Coming Soon</span>
+          <strong>Apr 2 &ndash; Apr 7, 2027</strong>
+          <span>California Return Pit Stop Tour &bull; Louisiana (2 days), Mississippi, Dallas, Phoenix, Los Angeles &bull; Venues Coming Soon</span>
         </div>
       </div>
     </section>
@@ -47,6 +76,7 @@
   <footer>
     <p>flyABBI<br>Copyright 2026</p>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
-
