@@ -194,12 +194,14 @@ body {
 
 /* Week 6 Viewport Monitor Card (Styled to match your dashboard) */
 .viewport-card {
-  background: linear-gradient(135deg, #232a47, #1b2036);
+  background: linear-gradient(rgba(19, 23, 38, 0.72), rgba(19, 23, 38, 0.85)),
+              url("../Homepage%20Code/NeonMask.jpg") center/cover no-repeat;
   border: 1px solid #ff5a79;
   border-radius: 12px;
-  padding: 16px;
+  padding: 20px 16px;
   margin-top: 16px;
   text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .viewport-label {
