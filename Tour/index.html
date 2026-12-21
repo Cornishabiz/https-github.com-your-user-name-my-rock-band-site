@@ -7,35 +7,28 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../Global Style Code/style.css">
   <style>
-    .hero {
-      position: relative;
-      overflow: hidden;
-    }
-
     .background {
-      background: url("Dramatic Stormy Sea Wallpaper_tour-bg.jpg") center/cover no-repeat;
-      position: absolute;
+      background: url("Dramatic Stormy Sea Wallpaper_tour-bg.jpg") repeat;
+      background-size: 100% auto;
+      position: fixed;
       width: 100%;
-      height: 180%;
+      height: 300%;
       top: 0;
       left: 0;
-      opacity: 0.35;
-      z-index: 0;
+      opacity: 0.25;
+      z-index: -1;
       pointer-events: none;
     }
 
-    .hero h1,
-    .hero p {
-      position: relative;
-      z-index: 1;
-    }
-
     .event-list {
-      padding-bottom: 160px;
+      padding-bottom: 180px;
     }
   </style>
 </head>
 <body>
+  <!-- Full-Page Parallax Background Element -->
+  <div class="background" aria-hidden="true"></div>
+
   <nav>
     <a href="../Homepage Code/index.html">Home</a>
     <a href="../Music/index.html">Music</a>
@@ -46,7 +39,6 @@
 
   <main>
     <section class="hero">
-      <div class="background" aria-hidden="true"></div>
       <h1>Tour</h1>
       <p>Catch the live system, the new songs, and the community experience.</p>
     </section>
