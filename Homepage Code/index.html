@@ -1,11 +1,134 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>flyABBI</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../Global Style Code/style.css"> 
+  <link rel="stylesheet" href="../Global Style Code/style.css">
+  <style>
+    .slideshow-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .slide-btn {
+      background-color: #20263f;
+      color: #ffffff;
+      border: 1px solid #ff5a79;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .slide-btn:hover {
+      background-color: #ff5a79;
+    }
+
+    #hero-slide-caption {
+      font-size: 0.85rem;
+      color: #cbd2e6;
+      text-align: center;
+    }
+
+    .faq-item {
+      background-color: #1b2036;
+      border: 1px solid #2d3554;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .faq-question:hover {
+      color: #ff5a79;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 16px 20px;
+      color: #cbd2e6;
+      font-size: 0.95rem;
+    }
+
+    .vip-box {
+      background-color: #1b2036;
+      border: 1px solid #2d3554;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .vip-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .vip-form-grid input {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #323b5c;
+      background-color: #131726;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    #saved-fan-banner {
+      display: none;
+      background-color: rgba(230, 41, 101, 0.2);
+      border: 1px solid #ff5a79;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+
+    #form-status {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+
+    #back-to-top {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #e62965;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      z-index: 99;
+    }
+
+    #back-to-top:hover {
+      background-color: #ff5a79;
+    }
+  </style>
 </head>
 <body class="homepage-background">
   <nav>
@@ -20,11 +143,8 @@
     <section class="hero">
       <div class="hero-copy">
         <h1>flyABBI</h1>
-        <p>Guitar Center Presents...
-          
-                          Sanity Performance Tour - ATLANTA, GA
-      
-          
+        <p>Guitar Center Presents...<br>
+          Sanity Performance Tour - ATLANTA, GA<br>
           Call to Action: Men's Mental Health Support</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../Music/index.html">Listen now</a>
@@ -33,28 +153,33 @@
       </div>
       <aside class="hero-image-panel">
         <div class="hero-image">
-          <img src="https://i.pinimg.com/736x/ae/02/3b/ae023b8422f9810251812061d09f04a2.jpg" alt="FlyAbbi Band Lead Singer 1: AkataDaNi:) :) :)">
+          <img id="hero-slide-img" src="Spiked Mask.jpg" alt="flyABBI Lead Performer in Spiked Visor">
+        </div>
+        <div class="slideshow-controls">
+          <button type="button" class="slide-btn" onclick="changeSlide(-1)">&#8592; Prev</button>
+          <span id="hero-slide-caption">flyABBI Stage Persona 1: Spiked Mask</span>
+          <button type="button" class="slide-btn" onclick="changeSlide(1)">Next &#8594;</button>
         </div>
       </aside>
     </section>
 
     <section class="photo-showcase">
       <article class="photo-card">
-        <img src="https://www.imaphotic.com/cdn/shop/products/futuristic-mask-music-festival-imaphotic-4.png?v=1772354481&width=1946" alt="Students in a school auditorium">
+        <img src="https://imaphotic.com" alt="Students in a school auditorium">
         <div class="caption">
           <h3>School Signal</h3>
           <p>High school and campus stopovers</p>
         </div>
       </article>
       <article class="photo-card">
-        <img src="https://i.pinimg.com/736x/ba/32/48/ba3248aa97807fdf1515fb0998867157.jpg" alt="City skyline landscape">
+        <img src="https://pinimg.com" alt="City skyline landscape">
         <div class="caption">
           <h3>City Circuit</h3>
           <p>Atlanta, Dallas, Georgia and Beyond</p>
         </div>
       </article>
       <article class="photo-card">
-        <img src="https://i.pinimg.com/736x/f1/a4/e2/f1a4e2dec232698dd9e63df6cd535d01.jpg">
+        <img src="https://pinimg.com" alt="Tour landmark stops">
         <div class="caption">
           <h3>Landmark Stops</h3>
           <p>Tour cities, venues, and local culture</p>
@@ -67,7 +192,7 @@
       <div class="panel-grid">
         <article class="card">
           <h2>New Raw PreMaster Drop</h2>
-          <p>“Where You Go” is dedicated to men who face mental health challenges and a call for men of valor to step up.</p>
+          <p>"Where You Go" is dedicated to men who face mental health challenges and a call for men of valor to step up.</p>
         </article>
         <article class="card">
           <h2>On Tour</h2>
@@ -77,7 +202,7 @@
         </article>
         <article class="card">
           <h2>Cause</h2>
-          <p>flyABBI raises awareness and support for men’s mental health and foster care teen & adult support.</p>
+          <p>flyABBI raises awareness and support for men's mental health and foster care teen &amp; adult support.</p>
         </article>
       </div>
     </section>
@@ -86,27 +211,64 @@
       <h2>Tour Feed</h2>
       <div class="event-list">
         <div class="event">
-          <strong>Dec 18, 2026 – Feb 18, 2027</strong>
-          <span>North Cali Promo Tour • Venues Coming Soon</span>
+          <strong>Dec 18, 2026 &ndash; Feb 18, 2027</strong>
+          <span>North Cali Promo Tour &bull; Venues Coming Soon</span>
         </div>
         <div class="event">
-          <strong>Feb 24 – Mar 1, 2027</strong>
-          <span>California to Georgia Pit Stop Tour • Los Angeles, Phoenix, Dallas, Louisiana (2 days), Mississippi, Atlanta • Venues Coming Soon</span>
+          <strong>Feb 24 &ndash; Mar 1, 2027</strong>
+          <span>California to Georgia Pit Stop Tour &bull; Los Angeles, Phoenix, Dallas, Louisiana (2 days), Mississippi, Atlanta &bull; Venues Coming Soon</span>
         </div>
         <div class="event">
-          <strong>Mar 1 – Mar 31, 2027</strong>
-          <span>Guitar Center Performance Tour in Georgia • Select special performances in Georgia cities • Mental Health Support Services for Men • Venues Coming Soon</span>
+          <strong>Mar 1 &ndash; Mar 31, 2027</strong>
+          <span>Guitar Center Performance Tour in Georgia &bull; Select special performances in Georgia cities &bull; Mental Health Support Services for Men &bull; Venues Coming Soon</span>
         </div>
         <div class="event">
-          <strong>Apr 2 – Apr 7, 2027</strong>
-          <span>California Return Pit Stop Tour • Louisiana (2 days), Mississippi, Dallas, Phoenix, Los Angeles • Venues Coming Soon</span>
+          <strong>Apr 2 &ndash; Apr 7, 2027</strong>
+          <span>California Return Pit Stop Tour &bull; Louisiana (2 days), Mississippi, Dallas, Phoenix, Los Angeles &bull; Venues Coming Soon</span>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tour &amp; Arenas FAQ</h2>
+      <div class="faq-item">
+        <button type="button" class="faq-question">How do schools and teams enter the Arenas competition? <span>+</span></button>
+        <div class="faq-answer">Visit our Arenas page from the top menu to register your high school, college, or community team and earn points during our 2026 and 2027 tour stops.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">What causes does the Sanity Performance Tour support? <span>+</span></button>
+        <div class="faq-answer">Every tour stop raises awareness and community support for Men's Mental Health (including 988 Lifeline resources) and programs for current and former foster youth.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">How can fans vote on cover songs for live shows? <span>+</span></button>
+        <div class="faq-answer">Sign up for a free VIP Tour Pass below to register your city and unlock song voting before flyABBI arrives in your area.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Join the VIP Tour List</h2>
+      <div class="vip-box">
+        <div id="saved-fan-banner"></div>
+        <p>Register your city to vote on live cover songs and get early venue alerts.</p>
+        <form id="vip-fan-form" novalidate>
+          <div class="vip-form-grid">
+            <input type="text" id="fan-name" placeholder="Your Name" aria-label="Your Name" required>
+            <input type="email" id="fan-email" placeholder="Your Email" aria-label="Your Email" required>
+            <input type="text" id="fan-city" placeholder="Your City (e.g., Atlanta, GA)" aria-label="Your City" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Activate VIP Pass</button>
+          <p id="form-status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
+  <button type="button" id="back-to-top" aria-label="Back to Top">&#8593; Top</button>
+
   <footer>
     <p>flyABBI<br>Copyright 2026</p>
   </footer>
+
+  <script src="home.js"></script>
 </body>
 </html>
