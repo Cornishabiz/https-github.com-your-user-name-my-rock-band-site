@@ -1,26 +1,26 @@
 "use strict";
 
-// 1. BAND PHOTO SLIDESHOW (Cycles through your 4 stage photos)
+// 1. BAND PHOTO SLIDESHOW (Cycles through your 4 uploaded stage photos)
 const bandSlides = [
   {
     src: "Spiked Mask.jpg",
     alt: "flyABBI Lead Performer in Spiked Visor",
-    caption: "flyABBI Stage Persona 1: Spiked Mask"
+    caption: "Persona 1: Spiked Mask"
   },
   {
     src: "NeonMask.jpg",
     alt: "flyABBI Neon LED Helmet with Braids",
-    caption: "flyABBI Stage Persona 2: Neon Mask"
+    caption: "Persona 2: Neon Mask"
   },
   {
     src: "boltEyes.jpg",
     alt: "flyABBI Metallic Chainmail Mask",
-    caption: "flyABBI Stage Persona 3: Bolt Eyes"
+    caption: "Persona 3: Bolt Eyes"
   },
   {
     src: "GoldHair.jpg",
     alt: "flyABBI Black and Gold Feline Mask",
-    caption: "flyABBI Stage Persona 4: Gold Crown"
+    caption: "Persona 4: Gold Crown"
   }
 ];
 
@@ -46,7 +46,12 @@ function changeSlide(step) {
   showSlide(currentSlide + step);
 }
 
-// 2. INTERACTIVE FAQ ACCORDION (Opens and closes answers on click)
+// Automatically cycle to the next photo every 3.5 seconds
+setInterval(function () {
+  changeSlide(1);
+}, 3500);
+
+// 2. INTERACTIVE FAQ ACCORDION
 const accordionButtons = document.querySelectorAll(".faq-question");
 accordionButtons.forEach(function (btn) {
   btn.addEventListener("click", function () {
@@ -57,7 +62,7 @@ accordionButtons.forEach(function (btn) {
   });
 });
 
-// 3. FORM VALIDATION + LOCAL STORAGE (Saves VIP Fan Pass in browser storage)
+// 3. FORM VALIDATION + LOCAL STORAGE
 const fanForm = document.getElementById("vip-fan-form");
 const formStatus = document.getElementById("form-status");
 const savedBanner = document.getElementById("saved-fan-banner");
@@ -101,7 +106,7 @@ if (fanForm) {
   });
 }
 
-// 4. BACK TO TOP BUTTON (Shows when scrolling down and scrolls smoothly to top)
+// 4. BACK TO TOP BUTTON
 const backToTopBtn = document.getElementById("back-to-top");
 
 window.addEventListener("scroll", function () {
@@ -116,3 +121,7 @@ window.addEventListener("scroll", function () {
 if (backToTopBtn) {
   backToTopBtn.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+loadSavedFan();
