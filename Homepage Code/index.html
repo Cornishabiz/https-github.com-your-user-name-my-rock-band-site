@@ -7,12 +7,19 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../Global Style Code/style.css">
   <style>
+    .hero-image-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .slideshow-controls {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      margin-top: 10px;
-      gap: 8px;
+      margin-top: 12px;
+      gap: 10px;
+      width: 100%;
     }
 
     .slide-btn {
@@ -23,6 +30,7 @@
       border-radius: 999px;
       cursor: pointer;
       font-weight: bold;
+      white-space: nowrap;
     }
 
     .slide-btn:hover {
@@ -31,7 +39,7 @@
 
     #hero-slide-caption {
       font-size: 0.85rem;
-      color: #cbd2e6;
+      color: #ffffff;
       text-align: center;
     }
 
@@ -157,7 +165,7 @@
         </div>
         <div class="slideshow-controls">
           <button type="button" class="slide-btn" onclick="changeSlide(-1)">&#8592; Prev</button>
-          <span id="hero-slide-caption">flyABBI Stage Persona 1: Spiked Mask</span>
+          <span id="hero-slide-caption">Persona 1: Spiked Mask</span>
           <button type="button" class="slide-btn" onclick="changeSlide(1)">Next &#8594;</button>
         </div>
       </aside>
