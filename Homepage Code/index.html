@@ -336,6 +336,128 @@
     <p>flyABBI<br>Copyright 2026</p>
   </footer>
 
-  <script src="home.js"></script>
+  <script>
+    "use strict";
+
+    const bandSlides = [
+      {
+        src: "Spiked Mask.jpg",
+        alt: "flyABBI Lead Performer in Spiked Visor",
+        caption: "Persona 1: Spiked Mask"
+      },
+      {
+        src: "NeonMask.jpg",
+        alt: "flyABBI Neon LED Helmet with Braids",
+        caption: "Persona 2: Neon Mask"
+      },
+      {
+        src: "boltEyes.jpg",
+        alt: "flyABBI Metallic Chainmail Mask",
+        caption: "Persona 3: Bolt Eyes"
+      },
+      {
+        src: "GoldHair.jpg",
+        alt: "flyABBI Black and Gold Feline Mask",
+        caption: "Persona 4: Gold Crown"
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      const slideImg = document.getElementById("hero-slide-img");
+      const slideCaption = document.getElementById("hero-slide-caption");
+      if (!slideImg) return;
+
+      if (index >= bandSlides.length) currentSlide = 0;
+      else if (index < 0) currentSlide = bandSlides.length - 1;
+      else currentSlide = index;
+
+      slideImg.src = bandSlides[currentSlide].src;
+      slideImg.alt = bandSlides[currentSlide].alt;
+      if (slideCaption) {
+        slideCaption.textContent = bandSlides[currentSlide].caption;
+      }
+    }
+
+    window.changeSlide = function (step) {
+      showSlide(currentSlide + step);
+    };
+
+    setInterval(function () {
+      window.changeSlide(1);
+    }, 3500);
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-question").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const answer = this.nextElementSibling;
+        const isOpen = answer.style.display === "block";
+        answer.style.display = isOpen ? "none" : "block";
+      });
+    });
+
+    // VIP Form + Local Storage
+    const fanForm = document.getElementById("vip-fan-form");
+    const formStatus = document.getElementById("form-status");
+    const savedBanner = document.getElementById("saved-fan-banner");
+
+    function loadSavedFan() {
+      const savedName = localStorage.getItem("flyabbi_fan_name");
+      const savedCity = localStorage.getItem("flyabbi_fan_city");
+      if (savedName && savedBanner) {
+        savedBanner.style.display = "block";
+        savedBanner.textContent = "Welcome back, " + savedName + (savedCity ? " from " + savedCity : "") + "! Your VIP Tour Pass is active.";
+      }
+    }
+
+    if (fanForm) {
+      fanForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const nameInput = document.getElementById("fan-name").value.trim();
+        const emailInput = document.getElementById("fan-email").value.trim();
+        const cityInput = document.getElementById("fan-city").value.trim();
+
+        if (nameInput === "" || emailInput === "" || cityInput === "") {
+          formStatus.style.color = "#ff5a79";
+          formStatus.textContent = "Please fill out your name, email, and city before submitting.";
+          return;
+        }
+        if (!emailInput.includes("@") || !emailInput.includes(".")) {
+          formStatus.style.color = "#ff5a79";
+          formStatus.textContent = "Please enter a valid email address (example: fan@email.com).";
+          return;
+        }
+        localStorage.setItem("flyabbi_fan_name", nameInput);
+        localStorage.setItem("flyabbi_fan_city", cityInput);
+        formStatus.style.color = "#4cc9f0";
+        formStatus.textContent = "Success! You are registered for VIP updates and song voting.";
+        loadSavedFan();
+        fanForm.reset();
+      });
+    }
+
+    // Back to Top & Storm Parallax Scroll
+    const backToTopBtn = document.getElementById("back-to-top");
+    const stormBg = document.querySelector(".storm-parallax-bg");
+
+    window.addEventListener("scroll", function () {
+      if (backToTopBtn) {
+        backToTopBtn.style.display = window.scrollY > 250 ? "block" : "none";
+      }
+      if (stormBg) {
+        stormBg.style.top = -(window.scrollY * 0.15) + "px";
+      }
+    });
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    loadSavedFan();
+  </script>
+</body>
 </body>
 </html>
