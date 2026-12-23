@@ -116,6 +116,12 @@ window.addEventListener("scroll", function () {
   } else {
     backToTopBtn.style.display = "none";
   }
+
+const stormBg = document.querySelector(".storm-parallax-bg");
+  if (stormBg) {
+    stormBg.style.top = -(window.scrollY * 0.15) + "px";
+  }
+  
 });
 
 if (backToTopBtn) {
