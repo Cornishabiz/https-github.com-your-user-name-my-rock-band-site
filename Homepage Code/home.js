@@ -46,6 +46,8 @@ function changeSlide(step) {
   showSlide(currentSlide + step);
 }
 
+window.changeSlide = changeSlide;
+
 // Automatically cycle to the next photo every 3.5 seconds
 setInterval(function () {
   changeSlide(1);
