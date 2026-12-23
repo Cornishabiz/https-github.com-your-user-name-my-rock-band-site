@@ -108,11 +108,7 @@ if (fanForm) {
   });
 }
 
-// 4. BACK TO TOP BUTTON
-const backToTopBtn = document.getElementById("back-to-top");
-
-window.addEventListener("scroll", function () {
-  // 4. BACK TO TOP BUTTON & STORM PARALLAX
+// 4. BACK TO TOP BUTTON & STORM PARALLAX
 const backToTopBtn = document.getElementById("back-to-top");
 const stormBg = document.querySelector(".storm-parallax-bg");
 
@@ -134,10 +130,6 @@ if (backToTopBtn) {
   backToTopBtn.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-}
-
-loadSavedFan();
-});
 }
 
 loadSavedFan();
