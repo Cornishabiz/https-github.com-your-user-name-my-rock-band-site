@@ -43,7 +43,7 @@
       border: 1px solid rgba(46, 196, 182, 0.45);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .progress-fill {
@@ -51,18 +51,13 @@
       width: 0%;
       background: linear-gradient(90deg, #2ec4b6, #4cc9f0);
       border-radius: 999px;
-      transition: width 0.4s ease;
     }
 
-    .pledge-row {
+    .action-row {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-top: 16px;
-    }
-
-    .pledge-btn {
-      cursor: pointer;
     }
   </style>
 </head>
@@ -81,26 +76,23 @@
       <p>flyABBI is raising awareness and supporting men's mental health support and foster care teen &amp; adult support.</p>
     </section>
 
-    <!-- $30,000,000 Fundraising Goal Tracker -->
     <section class="fundraiser-card" aria-label="Fundraising Goal Tracker">
       <h2>Community Impact Fundraiser</h2>
       <p>Every ticket, stream, and sponsorship goes toward men's mental health resources and foster care teen and adult programs.</p>
 
       <div class="fundraiser-header">
-        <span class="fundraiser-amount" id="raised-display">$0 Raised</span>
-        <span class="fundraiser-goal" id="percent-display">0% of $30,000,000 Goal</span>
+        <span class="fundraiser-amount">$0 Raised</span>
+        <span class="fundraiser-goal">0% of $30,000,000 Goal</span>
       </div>
 
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30000000" aria-valuenow="0" id="fund-progressbar">
-        <div class="progress-fill" id="fund-progress-fill"></div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30000000" aria-valuenow="0">
+        <div class="progress-fill"></div>
       </div>
 
-      <div class="pledge-row">
-        <button type="button" class="btn btn-primary pledge-btn" data-add="100">Add $100 Pledge</button>
-        <button type="button" class="btn btn-primary pledge-btn" data-add="1000">Add $1,000 Sponsor</button>
-        <button type="button" class="btn" id="reset-pledge-btn" style="background: rgba(255,255,255,0.1); color: #fff; cursor: pointer;">Reset Demo</button>
+      <div class="action-row">
+        <a href="YOUR_DONATION_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Donate Online</a>
+        <a href="YOUR_SPONSOR_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: #ffd166; color: #0b0e1a;">Become a Sponsor</a>
       </div>
-      <p id="pledge-status" style="margin-top: 10px; color: #ffd166; font-weight: 600;"></p>
     </section>
 
     <section>
@@ -124,49 +116,5 @@
   <footer>
     <p>flyABBI<br>Copyright 2026</p>
   </footer>
-
-  <script>
-    "use strict";
-
-    const GOAL_AMOUNT = 30000000;
-    const BASE_RAISED = 0;
-    let currentRaised = Number(localStorage.getItem("flyabbi_cause_raised_v2")) || BASE_RAISED;
-
-    const raisedDisplay = document.getElementById("raised-display");
-    const percentDisplay = document.getElementById("percent-display");
-    const progressFill = document.getElementById("fund-progress-fill");
-    const progressBar = document.getElementById("fund-progressbar");
-    const pledgeStatus = document.getElementById("pledge-status");
-
-    function updateTracker() {
-      const pct = Math.min(100, (currentRaised / GOAL_AMOUNT) * 100);
-      raisedDisplay.textContent = "$" + currentRaised.toLocaleString() + " Raised";
-      percentDisplay.textContent = pct.toFixed(4).replace(/\.?0+$/, "") + "% of $30,000,000 Goal";
-      progressFill.style.width = pct + "%";
-      progressBar.setAttribute("aria-valuenow", currentRaised);
-    }
-
-    document.querySelectorAll(".pledge-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const addAmt = Number(this.getAttribute("data-add"));
-        currentRaised += addAmt;
-        localStorage.setItem("flyabbi_cause_raised_v2", currentRaised);
-        updateTracker();
-        pledgeStatus.textContent = "Thank you! Added $" + addAmt.toLocaleString() + " toward the $30,000,000 community goal.";
-      });
-    });
-
-    const resetBtn = document.getElementById("reset-pledge-btn");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", function () {
-        currentRaised = BASE_RAISED;
-        localStorage.removeItem("flyabbi_cause_raised_v2");
-        updateTracker();
-        pledgeStatus.textContent = "Reset to $0 raised.";
-      });
-    }
-
-    updateTracker();
-  </script>
 </body>
 </html>
