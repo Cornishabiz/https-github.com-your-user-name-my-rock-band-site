@@ -110,24 +110,32 @@ if (fanForm) {
 const backToTopBtn = document.getElementById("back-to-top");
 
 window.addEventListener("scroll", function () {
-  if (!backToTopBtn) return;
-  if (window.scrollY > 250) {
-    backToTopBtn.style.display = "block";
-  } else {
-    backToTopBtn.style.display = "none";
+  // 4. BACK TO TOP BUTTON & STORM PARALLAX
+const backToTopBtn = document.getElementById("back-to-top");
+const stormBg = document.querySelector(".storm-parallax-bg");
+
+window.addEventListener("scroll", function () {
+  if (backToTopBtn) {
+    if (window.scrollY > 250) {
+      backToTopBtn.style.display = "block";
+    } else {
+      backToTopBtn.style.display = "none";
+    }
   }
 
-const stormBg = document.querySelector(".storm-parallax-bg");
   if (stormBg) {
     stormBg.style.top = -(window.scrollY * 0.15) + "px";
   }
-  
 });
 
 if (backToTopBtn) {
   backToTopBtn.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+}
+
+loadSavedFan();
+});
 }
 
 loadSavedFan();
