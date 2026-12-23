@@ -1,14 +1,76 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cause</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../Global Style Code/style.css">
-  <style>
+ <style>
+    body {
+      background: #0d101d !important;
+      background-image: none !important;
+      overflow-x: hidden;
+    }
+
+    /* 1. Rolling ocean & sky swell */
+    @keyframes oceanSwell {
+      0% { transform: scale(1.12) translate(0px, 0px) rotate(0deg); }
+      33% { transform: scale(1.18) translate(-20px, -12px) rotate(-0.6deg); }
+      66% { transform: scale(1.15) translate(18px, -16px) rotate(0.5deg); }
+      100% { transform: scale(1.12) translate(0px, 0px) rotate(0deg); }
+    }
+
+    /* 2. Drifting storm clouds across the upper sky */
+    @keyframes cloudDrift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    /* 3. Sudden double-flash lightning in the clouds */
+    @keyframes lightningStrike {
+      0%, 74%, 78%, 81%, 100% { opacity: 0; }
+      75% { opacity: 0.65; }
+      76% { opacity: 0.1; }
+      79% { opacity: 0.85; }
+      80% { opacity: 0.15; }
+    }
+
+    .storm-parallax-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 130vh;
+      background: linear-gradient(rgba(13, 16, 29, 0.42), rgba(13, 16, 29, 0.72)),
+                  url("../Tour/Dramatic%20Stormy%20Sea%20Wallpaper_tour-bg.jpg") center/cover no-repeat;
+      z-index: -3;
+      pointer-events: none;
+      animation: oceanSwell 14s ease-in-out infinite;
+      will-change: transform, top;
+    }
+
+    .storm-clouds-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60vh;
+      background: radial-gradient(ellipse at 25% 30%, rgba(160, 185, 220, 0.18) 0%, transparent 55%),
+                  radial-gradient(ellipse at 75% 20%, rgba(120, 150, 195, 0.22) 0%, transparent 60%);
+      background-size: 200% 100%;
+      z-index: -2;
+      pointer-events: none;
+      animation: cloudDrift 22s linear infinite;
+    }
+
+    .storm-lightning-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 65vh;
+      background: radial-gradient(circle at 68% 18%, rgba(220, 240, 255, 0.9) 0%, rgba(120, 180, 255, 0.35) 35%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      animation: lightningStrike 9s infinite;
+    }
+
     .fundraiser-card {
-      background: linear-gradient(135deg, rgba(25, 31, 52, 0.95), rgba(14, 18, 32, 0.98));
+      background: linear-gradient(135deg, rgba(25, 31, 52, 0.92), rgba(14, 18, 32, 0.96));
       border: 1px solid #2ec4b6;
       border-radius: 14px;
       padding: 24px;
@@ -62,59 +124,6 @@
   </style>
 </head>
 <body>
-  <nav>
-    <a href="../Homepage Code/index.html">Home</a>
-    <a href="../Music/index.html">Music</a>
-    <a href="../Tour/index.html">Tour</a>
-    <a href="../Cause/index.html">Cause</a>
-    <a href="../Arenas/Dashboard.html">Arenas</a>
-  </nav>
-
-  <main>
-    <section class="hero">
-      <h1>Cause</h1>
-      <p>flyABBI is raising awareness and supporting men's mental health support and foster care teen &amp; adult support.</p>
-    </section>
-
-    <section class="fundraiser-card" aria-label="Fundraising Goal Tracker">
-      <h2>Community Impact Fundraiser</h2>
-      <p>Every ticket, stream, and sponsorship goes toward men's mental health resources and foster care teen and adult programs.</p>
-
-      <div class="fundraiser-header">
-        <span class="fundraiser-amount">$0 Raised</span>
-        <span class="fundraiser-goal">0% of $30,000,000 Goal</span>
-      </div>
-
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30000000" aria-valuenow="0">
-        <div class="progress-fill"></div>
-      </div>
-
-      <div class="action-row">
-        <a href="YOUR_DONATION_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Donate Online</a>
-        <a href="YOUR_SPONSOR_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: #ffd166; color: #0b0e1a;">Become a Sponsor</a>
-      </div>
-    </section>
-
-    <section>
-      <div class="panel-grid">
-        <article class="card">
-          <h2>Mental Health</h2>
-          <p>Campaigns that help men access support, crisis resources, and community conversation.</p>
-        </article>
-        <article class="card">
-          <h2>Foster Care Support</h2>
-          <p>Programs that connect teens and adults with safe relationships, care networks, and stability.</p>
-        </article>
-        <article class="card">
-          <h2>Community Action</h2>
-          <p>flyABBI events, donations, and outreach that help turn awareness into real support.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>flyABBI<br>Copyright 2026</p>
-  </footer>
-</body>
-</html>
+  <div class="storm-parallax-bg"></div>
+  <div class="storm-clouds-layer"></div>
+  <div class="storm-lightning-layer"></div>
