@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +6,76 @@
   <title>Arenas</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../Global Style Code/style.css">
+  <style>
+    .countdown-banner {
+      background: linear-gradient(135deg, rgba(25, 31, 52, 0.95), rgba(14, 18, 32, 0.98));
+      border: 1px solid #ffd166;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .countdown-banner h2 {
+      color: #ffd166;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .clock-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .clock-box {
+      background: rgba(11, 14, 26, 0.9);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 10px;
+      padding: 12px 18px;
+      min-width: 84px;
+    }
+    .clock-num {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .clock-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: #b8c0d9;
+      letter-spacing: 1px;
+    }
+    .badge-card {
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .badge-card:hover {
+      transform: translateY(-4px);
+    }
+    .badge-icon {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+    }
+    .badge-pts {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .claim-btn {
+      width: 100%;
+      cursor: pointer;
+    }
+    .claim-btn.claimed {
+      background: #2ec4b6 !important;
+      color: #0b0e1a !important;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
   <nav>
@@ -20,6 +90,67 @@
     <section class="hero">
       <h1>Arenas</h1>
       <p>Fan signal, venue operations, and release flow from the flyABBI command center.</p>
+    </section>
+
+    <section class="countdown-banner" aria-label="Global Game Live Countdown Clock">
+      <h2>Global Game Live Countdown Clock</h2>
+      <p>Next worldwide school and community arena activation starts in:</p>
+      <div class="clock-grid">
+        <div class="clock-box"><span class="clock-num" id="cd-days">14</span><span class="clock-label">Days</span></div>
+        <div class="clock-box"><span class="clock-num" id="cd-hours">08</span><span class="clock-label">Hours</span></div>
+        <div class="clock-box"><span class="clock-num" id="cd-mins">42</span><span class="clock-label">Minutes</span></div>
+        <div class="clock-box"><span class="clock-num" id="cd-secs">00</span><span class="clock-label">Seconds</span></div>
+      </div>
+      <p id="live-local-time" style="margin-top: 14px; font-size: 0.9rem; color: #4cc9f0;"></p>
+    </section>
+
+    <section>
+      <h2>Arenas Badges &amp; Rewards Board</h2>
+      <p>Click any badge below to claim points for your campus or fan profile. Total Points Earned: <strong id="arena-total-pts" style="color: #ffd166;">0 PTS</strong></p>
+      <div class="panel-grid">
+        <article class="card badge-card" style="border: 1px solid #ffd166;">
+          <div class="badge-icon">&#127942;</div>
+          <h3 style="color: #ffd166;">Valor Champion</h3>
+          <p>Awarded to top schools and community leaders supporting mental health and youth programs.</p>
+          <span class="badge-pts" style="color: #ffd166;">500 PTS</span>
+          <button type="button" class="btn btn-primary claim-btn" data-badge="valor" data-pts="500">Claim Badge</button>
+        </article>
+        <article class="card badge-card" style="border: 1px solid #4cc9f0;">
+          <div class="badge-icon">&#127911;</div>
+          <h3 style="color: #4cc9f0;">Arena Performer</h3>
+          <p>Earned by competing in live cover song voting and city talent challenges.</p>
+          <span class="badge-pts" style="color: #4cc9f0;">350 PTS</span>
+          <button type="button" class="btn btn-primary claim-btn" data-badge="performer" data-pts="350">Claim Badge</button>
+        </article>
+        <article class="card badge-card" style="border: 1px solid #ff5a79;">
+          <div class="badge-icon">&#128293;</div>
+          <h3 style="color: #ff5a79;">Tour Signal VIP</h3>
+          <p>Unlocked by checking in at tour stops and rallying points for your campus team.</p>
+          <span class="badge-pts" style="color: #ff5a79;">250 PTS</span>
+          <button type="button" class="btn btn-primary claim-btn" data-badge="vip" data-pts="250">Claim Badge</button>
+        </article>
+        <article class="card badge-card" style="border: 1px solid #a78bfa;">
+          <div class="badge-icon">&#127979;</div>
+          <h3 style="color: #a78bfa;">Campus Rally</h3>
+          <p>Unlocked when five or more students from your school sign in for a live stream.</p>
+          <span class="badge-pts" style="color: #a78bfa;">400 PTS</span>
+          <button type="button" class="btn btn-primary claim-btn" data-badge="campus" data-pts="400">Claim Badge</button>
+        </article>
+        <article class="card badge-card" style="border: 1px solid #2ec4b6;">
+          <div class="badge-icon">&#127928;</div>
+          <h3 style="color: #2ec4b6;">Cover Voter</h3>
+          <p>Awarded for casting your vote in the city setlist and cover song showdown.</p>
+          <span class="badge-pts" style="color: #2ec4b6;">150 PTS</span>
+          <button type="button" class="btn btn-primary claim-btn" data-badge="voter" data-pts="150">Claim Badge</button>
+        </article>
+        <article class="card badge-card" style="border: 1px solid #f77f00;">
+          <div class="badge-icon">&#128155;</div>
+          <h3 style="color: #f77f00;">Cause Advocate</h3>
+          <p>Earned by sharing the Cause tracker and supporting youth wellness initiatives.</p>
+          <span class="badge-pts" style="color: #f77f00;">600 PTS</span>
+          <button type="button" class="btn btn-primary claim-btn" data-badge="cause" data-pts="600">Claim Badge</button>
+        </article>
+      </div>
     </section>
 
     <section>
@@ -58,28 +189,15 @@
       <div class="vote-panel">
         <h2>Team Voting</h2>
         <p class="intro">Choose the next fan signal and venue activation.</p>
-
         <form class="vote-form">
           <fieldset>
             <legend>Vote for the next FlyABBI venue story</legend>
-
-            <label class="choice-row" for="vote-signal">
-              <input type="radio" id="vote-signal" name="arenaVote" value="Signal Room">
-              <span>Signal Room — local demo night</span>
-            </label>
-
-            <label class="choice-row" for="vote-cause">
-              <input type="radio" id="vote-cause" name="arenaVote" value="Cause Floor">
-              <span>Cause Floor — community support night</span>
-            </label>
-
-            <label class="choice-row" for="vote-live">
-              <input type="radio" id="vote-live" name="arenaVote" value="Live Room">
-              <span>Live Room — city launch block party</span>
-            </label>
+            <label class="choice-row" for="vote-signal"><input type="radio" id="vote-signal" name="arenaVote" value="Signal Room"><span>Signal Room — local demo night</span></label>
+            <label class="choice-row" for="vote-cause"><input type="radio" id="vote-cause" name="arenaVote" value="Cause Floor"><span>Cause Floor — community support night</span></label>
+            <label class="choice-row" for="vote-live"><input type="radio" id="vote-live" name="arenaVote" value="Live Room"><span>Live Room — city launch block party</span></label>
           </fieldset>
-
-          <button class="btn btn-primary vote-button" type="button">Submit vote</button>
+          <button class="btn btn-primary vote-button" type="button" id="arena-vote-btn">Submit vote</button>
+          <p id="arena-vote-msg" style="margin-top: 10px; color: #4cc9f0; font-weight: 600;"></p>
         </form>
       </div>
     </section>
@@ -88,6 +206,76 @@
   <footer>
     <p>flyABBI<br>Copyright 2026</p>
   </footer>
-</body>
-</html>
 
+  <script>
+    "use strict";
+
+    let targetTimestamp = localStorage.getItem("flyabbi_global_game_target");
+    if (!targetTimestamp) {
+      targetTimestamp = Date.now() + (14 * 24 * 60 * 60 * 1000) + (8 * 60 * 60 * 1000);
+      localStorage.setItem("flyabbi_global_game_target", targetTimestamp);
+    } else {
+      targetTimestamp = Number(targetTimestamp);
+    }
+
+    function updateGlobalClock() {
+      let diff = Math.max(0, targetTimestamp - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff %= (1000 * 60 * 60);
+      const mins = Math.floor(diff / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+
+      const localEl = document.getElementById("live-local-time");
+      if (localEl) localEl.textContent = "Command Center Live Time: " + new Date().toLocaleTimeString();
+}
+updateGlobalClock();
+setInterval(updateGlobalClock, 1000);
+const claimedBadges = JSON.parse(localStorage.getItem("flyabbi_claimed_badges") || "{}");
+const claimButtons = document.querySelectorAll(".claim-btn");
+const totalPtsEl = document.getElementById("arena-total-pts");
+function refreshBadgesUI() {
+let total = 0;
+claimButtons.forEach(function (btn) {
+const id = btn.getAttribute("data-badge");
+const pts = Number(btn.getAttribute("data-pts"));
+if (claimedBadges[id]) {
+total += pts;
+btn.textContent = "Claimed \u2713";
+btn.classList.add("claimed");
+} else {
+btn.textContent = "Claim Badge";
+btn.classList.remove("claimed");
+}
+});
+if (totalPtsEl) totalPtsEl.textContent = total + " PTS";
+}
+claimButtons.forEach(function (btn) {
+btn.addEventListener("click", function () {
+const id = this.getAttribute("data-badge");
+claimedBadges[id] = !claimedBadges[id];
+localStorage.setItem("flyabbi_claimed_badges", JSON.stringify(claimedBadges));
+refreshBadgesUI();
+});
+});
+refreshBadgesUI();
+const voteBtn = document.getElementById("arena-vote-btn");
+const voteMsg = document.getElementById("arena-vote-msg");
+if (voteBtn) {
+voteBtn.addEventListener("click", function () {
+const selected = document.querySelector('input[name="arenaVote"]:checked');
+if (!selected) {
+voteMsg.style.color = "#ff5a79";
+voteMsg.textContent = "Please choose one venue story before submitting your vote.";
+return;
+}
+voteMsg.style.color = "#4cc9f0";
+voteMsg.textContent = "Vote recorded for: " + selected.value + "!";
+});
+}
