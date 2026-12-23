@@ -139,4 +139,70 @@
 <body>
   <div class="storm-parallax-bg"></div>
   <div class="storm-clouds-layer"></div>
+  <nav>
+    <a href="../Homepage Code/index.html">Home</a>
+    <a href="../Music/index.html">Music</a>
+    <a href="../Tour/index.html">Tour</a>
+    <a href="../Cause/index.html">Cause</a>
+    <a href="../Arenas/Dashboard.html">Arenas</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <h1>Cause</h1>
+      <p>flyABBI is raising awareness and supporting men's mental health support and foster care teen &amp; adult support.</p>
+    </section>
+
+    <section class="fundraiser-card" aria-label="Fundraising Goal Tracker">
+      <h2>Community Impact Fundraiser</h2>
+      <p>Every ticket, stream, and sponsorship goes toward men's mental health resources and foster care teen and adult programs.</p>
+
+      <div class="fundraiser-header">
+        <span class="fundraiser-amount">$0 Raised</span>
+        <span class="fundraiser-goal">0% of $30,000,000 Goal</span>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="30000000" aria-valuenow="0">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="action-row">
+        <a href="YOUR_DONATION_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Donate Online</a>
+        <a href="YOUR_SPONSOR_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: #ffd166; color: #0b0e1a;">Become a Sponsor</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel-grid">
+        <article class="card">
+          <h2>Mental Health</h2>
+          <p>Campaigns that help men access support, crisis resources, and community conversation.</p>
+        </article>
+        <article class="card">
+          <h2>Foster Care Support</h2>
+          <p>Programs that connect teens and adults with safe relationships, care networks, and stability.</p>
+        </article>
+        <article class="card">
+          <h2>Community Action</h2>
+          <p>flyABBI events, donations, and outreach that help turn awareness into real support.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>flyABBI<br>Copyright 2026</p>
+  </footer>
+
+  <script>
+    "use strict";
+    const stormBg = document.querySelector(".storm-parallax-bg");
+    window.addEventListener("scroll", function () {
+      if (stormBg) {
+        stormBg.style.top = -(window.scrollY * 0.15) + "px";
+      }
+    });
+  </script>
+</body>
+</html>
   <div class="storm-lightning-layer"></div>
